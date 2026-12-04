@@ -32,3 +32,13 @@
 - **自動修正**: 安全修正の `-a`（基本はこちら）と、挙動が変わりうる箇所も直す `-A`（使用後はテストと `git diff` 必須）。
 - **カスタマイズ**: `.rubocop.yml` での全体調整と、`# rubocop:disable ...` / `# rubocop:enable ...` によるピンポイント無効化を使い分ける。
 - **よく出る矯正例**: `is_` を外す（`Naming/PredicatePrefix`）、未使用引数に `_` を付ける（`Lint/UnusedMethodArgument`）、`for` を `each` にする（`Style/For`）、`%w[...]` を使う（`Style/WordArray`）。
+
+---
+
+## 4-4. デバッグツール入門
+
+### 要点
+- **`debug` gem**: Ruby 3.1+ 標準添付。`require 'debug'` と `binding.break`（または `debugger`）で一時停止し、`(rdbg)` で対話デバッグが可能（`binding.irb` なら `require` 不要で `irb` を開ける）。
+- **主要コマンド**: `n`（next / ステップオーバー）、`s`（step / ステップイン）、`c`（continue）、`info`（変数一覧）、`bt`（バックトレース）、`q`（終了）。
+- **消し忘れ防止**: RuboCop の `Lint/Debugger` が `binding.break` や `binding.irb` の残存を検出してくれる。
+- **Ruby の整数除算**: `10 / 100` は整数同士の除算となり `0` になるため、小数が欲しい場合は `100.0`（または `.to_f`）を使う。
