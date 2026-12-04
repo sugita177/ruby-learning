@@ -1,0 +1,6 @@
+192.168.1.10 "GET /api/users" 200 45ms
+192.168.1.11 "POST /api/login" 200 120ms
+192.168.1.12 "GET /api/items" 404 15ms
+# これはコメント・不正行なのでスキップされるべき
+192.168.1.10 "GET /api/orders" 500 350ms
+192.168.1.13 "GET /api/users" 200 30ms
