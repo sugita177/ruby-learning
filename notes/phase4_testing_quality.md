@@ -22,3 +22,13 @@
 - **主要マッチャー**: `eq`、`change { ... }.by(...)`、`raise_error(ErrorClass)`（例外と状態変化はブロック `{ ... }` で渡す）。
 - **モック・スタブ**: `instance_double(ClassName, method: return_value)` で実在しないメソッド呼び出しを防止し、`have_received(:method).with(...).once` でスパイ検証を行う。
 - **RuboCop 連携**: RSpec の `describe` / `context` は長くなりやすいため、`.rubocop.yml` で `Metrics/BlockLength` から `**/*_spec.rb` を除外するのが定番。
+
+---
+
+## 4-3. RuboCop による静的解析とスタイル矯正
+
+### 要点
+- **Cop のカテゴリ**: `Layout/`（見た目）、`Lint/`（バグ予備軍）、`Style/`（Ruby イディオム）、`Metrics/`（行数・複雑度）、`Naming/` / `Security/`。
+- **自動修正**: 安全修正の `-a`（基本はこちら）と、挙動が変わりうる箇所も直す `-A`（使用後はテストと `git diff` 必須）。
+- **カスタマイズ**: `.rubocop.yml` での全体調整と、`# rubocop:disable ...` / `# rubocop:enable ...` によるピンポイント無効化を使い分ける。
+- **よく出る矯正例**: `is_` を外す（`Naming/PredicatePrefix`）、未使用引数に `_` を付ける（`Lint/UnusedMethodArgument`）、`for` を `each` にする（`Style/For`）、`%w[...]` を使う（`Style/WordArray`）。
